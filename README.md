@@ -6,6 +6,10 @@ Plain-text notes in your own Google Drive. Native apps for Android, Windows, Lin
 
 ![Pageport](docs/pageport_banner.png)
 
+## Demo
+
+https://github.com/user-attachments/assets/74babb30-3725-479c-9231-c108d94ae8e8
+
 ## Features
 
 - **Plain Markdown in Drive**: every note is a `.md` file with YAML front matter inside a `Pageport/` folder of your own Google Drive.
