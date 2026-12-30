@@ -1,0 +1,77 @@
+name: Bug Report
+description: File a bug report so we can improve Pageport.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report for `Pageport`!
+        Please fill out all the required fields below so we can replicate the issue.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: What did you do? (e.g., opened a note, synced, used the task board or MCP)
+      placeholder: |
+        1. Opened Pageport on: ...
+        2. Tried to: ...
+        3. Error occurred...
+    validations:
+      required: true
+  - type: input
+    id: pageport_version
+    attributes:
+      label: Pageport Version
+      description: Shown in the desktop status bar or Android menu -> Check for updates.
+      placeholder: e.g., 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - Windows
+        - Linux
+        - macOS
+        - MCP server
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS / Device
+      description: OS version and device model (for Android, include the Android version).
+      placeholder: e.g., Pixel 8 / Android 15, Windows 11, Ubuntu 24.04, macOS 15 arm64
+    validations:
+      required: true
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation Method
+      options:
+        - Portable zip
+        - Native installer (.msi, .deb, .rpm)
+        - Android APK
+        - Built from source
+        - MCP server jar
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Screenshots
+      description: Desktop Logs dialog, Android diagnostics (menu -> View diagnostics -> Copy), MCP stderr output, or screenshots.
+      render: shell
+    validations:
+      required: false
