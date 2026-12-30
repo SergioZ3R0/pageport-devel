@@ -4,8 +4,6 @@ Plain-text notes in your own Google Drive. Native apps for Android, Windows, Lin
 
 [Website](https://pageport.scszero.com) · [Docs](https://pageport.scszero.com/docs.html) · [Releases](https://github.com/SergioZ3R0/pageport/releases) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
-![Pageport](docs/pageport_banner.png)
-
 ## Demo
 
 https://github.com/user-attachments/assets/74babb30-3725-479c-9231-c108d94ae8e8
