@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Paper sheet with a folded corner -->
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M36,24 L64,24 L80,40 L80,80 A4,4 0 0 1 76,84 L36,84 A4,4 0 0 1 32,80 L32,28 A4,4 0 0 1 36,24 Z" />
+    <path
+        android:fillColor="#EBD4AE"
+        android:pathData="M64,24 L80,40 L64,40 Z" />
+    <!-- Text lines -->
+    <path
+        android:strokeColor="#0B4F6C"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M42,48 L62,48" />
+    <path
+        android:strokeColor="#0B4F6C"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M42,58 L64,58" />
+    <path
+        android:strokeColor="#0B4F6C"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M42,68 L54,68" />
+    <!-- "Port" stamp with a paper plane -->
+    <path
+        android:fillColor="#F28C28"
+        android:pathData="M72,70 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M77.5,64.5 L64.5,69.5 L70,71.8 L72.3,77.3 Z" />
+</vector>

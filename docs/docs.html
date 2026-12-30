@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs - Pageport</title>
+  <meta name="description" content="Pageport documentation: setup with your own Google Cloud project, profiles, task board, local mirror and folder import, MCP server and sync rules.">
+  <meta name="keywords" content="Pageport docs, Markdown notes Google Drive, pageport setup, task board, MCP server, profiles">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pageport Docs - Plain-text notes in your own Google Drive">
+  <meta property="og:description" content="Setup, profiles, task board, local mirror and folder import, MCP server and sync rules for Pageport.">
+  <meta property="og:url" content="https://pageport.scszero.com/docs.html">
+  <meta property="og:image" content="https://pageport.scszero.com/pageport_banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pageport">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pageport Docs - Plain-text notes in your own Google Drive">
+  <meta name="twitter:description" content="Setup, profiles, task board, local mirror and folder import, MCP server and sync rules for Pageport.">
+  <meta name="twitter:image" content="https://pageport.scszero.com/pageport_banner.png">
+
+  <link rel="canonical" href="https://pageport.scszero.com/docs.html">
+  <link rel="icon" type="image/svg+xml" href="pageport.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Pageport home">
+      <svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="11" fill="#0B4F6C"/>
+        <rect x="13" y="8" width="22" height="32" rx="4" fill="#FFF8EC"/>
+        <path d="M18 18h12M18 25h13M18 32h8" stroke="#0B4F6C" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="7" fill="#F28C28"/>
+        <path d="M37 29l-8 3 3 2 1 3z" fill="#fff"/>
+      </svg>
+      <span>pageport</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="index.html">Overview</a>
+      <a href="docs.html" class="active">Docs</a>
+      <a href="index.html#downloads">Download</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://www.scszero.com" target="_blank" rel="noopener">Portfolio</a>
+      <a class="gh" href="https://github.com/SergioZ3R0/pageport" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container docs-layout">
+  <aside class="docs-side" aria-label="Documentation sections">
+    <h4>Documentation</h4>
+    <a href="#getting-started">Getting started</a>
+    <a href="#google-cloud">Google Cloud setup</a>
+    <a href="#android">Android</a>
+    <a href="#desktop">Desktop</a>
+    <a href="#tasks">Task board</a>
+    <a href="#links">Links and backlinks</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#docs-folder">Local mirror &amp; import</a>
+    <a href="#mcp">MCP server</a>
+    <a href="#sync">Sync rules</a>
+    <a href="#privacy">Privacy &amp; security</a>
+    <a href="#macos-gatekeeper">macOS Gatekeeper</a>
+    <a href="#build">Build from source</a>
+    <a href="#faq">FAQ</a>
+  </aside>
+
+  <main class="docs-content">
+    <h1>Pageport documentation</h1>
+    <p class="docs-lead">Plain-text notes that live in your own Google Drive. This guide covers setup, daily use and the advanced extras (profiles, local mirror/import and the MCP server).</p>
+    <div class="tag-row">
+      <span class="badge"><b>Apache-2.0</b></span>
+      <span class="badge"><b>Kotlin</b> + Compose Multiplatform</span>
+      <span class="badge"><b>drive.file</b> scope only</span>
+    </div>
+
+    <h2 id="getting-started">Getting started</h2>
+    <p>Pageport runs on <b>Android 8.0+</b> and on <b>Windows, Linux (x64 / ARM64) and macOS (Intel / Apple Silicon)</b>. Desktop archives bundle their own Java runtime, so you do not need to install Java to use the app (the optional MCP server does need Java 17+).</p>
+    <div class="table-wrap" style="margin: 18px 0;">
+      <table>
+        <thead><tr><th>Platform</th><th>Download</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Android</td><td><code>pageport-1.0.0.apk</code></td><td>Install and open; allow install from unknown sources if prompted.</td></tr>
+          <tr><td>Windows x64</td><td><code>pageport-1.0.0-windows-amd64.zip</code></td><td>Portable zip: unzip and run <code>Pageport.exe</code>. <code>.msi</code> is the Windows installer.</td></tr>
+          <tr><td>Linux x64</td><td><code>pageport-1.0.0-linux-amd64.zip</code></td><td>Portable zip: unzip and run <code>bin/Pageport</code>. <code>.deb</code> (Debian/Ubuntu) and <code>.rpm</code> (Fedora/RHEL) are native installers.</td></tr>
+          <tr><td>Linux ARM64</td><td><code>pageport-1.0.0-linux-arm64.zip</code></td><td>Portable zip for Raspberry Pi 4/5 and other aarch64 Linux: unzip and run <code>bin/Pageport</code>.</td></tr>
+          <tr><td>macOS Intel / ARM</td><td><code>pageport-1.0.0-darwin-amd64.zip</code> / <code>-darwin-arm64.zip</code></td><td>Unsigned app, see <a href="#macos-gatekeeper">Gatekeeper</a>.</td></tr>
+          <tr><td>MCP server</td><td><code>pageport-mcp-1.0.0.jar</code></td><td>Java 17+; for AI agents and editors.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="google-cloud">Google Cloud setup (your own OAuth client)</h2>
+    <p>Pageport ships <b>no OAuth credentials</b>. Each user connects the app to their own Google Cloud project so notes live in their own Drive, with their own quotas and consent.</p>
+    <ol>
+      <li>Create (or pick) a project at <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a>.</li>
+      <li><b>Enable the Google Drive API</b> (required): open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">console.cloud.google.com/apis/library/drive.googleapis.com</a>, select your project and click <b>Enable</b>. Without this step sign-in and sync fail.</li>
+      <li>Configure the OAuth consent screen (User type <b>External</b>), add your Gmail as a test user and the scope <code>https://www.googleapis.com/auth/drive.file</code>. Publish the app to <b>In production</b> when ready: in Testing, Google refresh tokens expire after 7 days.</li>
+      <li>Go to <b>Clients → Create client → Desktop app</b> and copy the <b>Client ID</b> and <b>Client secret</b>.</li>
+      <li>In Pageport open <b>Google Cloud OAuth setup</b>, paste both values and press <b>Sign in with Google</b>.</li>
+    </ol>
+    <p>Use the <b>same Google Cloud project</b> on Android and desktop: <code>drive.file</code> visibility is project-wide, so both clients then see the same <code>Pageport/</code> folder in Drive. The sign-in uses Authorization Code + PKCE with a loopback redirect.</p>
+
+    <h2 id="android">Android</h2>
+    <ul>
+      <li><b>Notes list:</b> folders and notes of the current folder; <b>+</b> creates a note or folder; each note menu moves or deletes it. Search filters by title/body; <code>tag:docs</code> filters by tag.</li>
+      <li><b>Editor:</b> autosaves while you type; the eye button toggles the Markdown preview; the <b>Task</b> dropdown sets the task status.</li>
+      <li><b>Tasks</b> button in the top bar opens the task board.</li>
+      <li><b>Language:</b> ⋮ → <b>Language / Idioma</b> → System default, English or Español (applies immediately). Date formatting follows it too. Task statuses in Markdown stay canonical English keys (<code>todo</code>, <code>in-progress</code>, <code>on-hold</code>, <code>done</code>) and are translated only in the UI, so a PC in English and a phone in Spanish show the same task correctly.</li>
+      <li><b>Profiles:</b> ⋮ → <b>Profiles</b> to switch, create, rename or delete profiles.</li>
+      <li><b>Diagnostics:</b> ⋮ → <b>View diagnostics</b> copies the in-app log (useful to report sync/OAuth problems without ADB).</li>
+      <li><b>Background sync:</b> every 15 minutes per connected profile via WorkManager, plus sync when opening/returning to the app.</li>
+    </ul>
+
+    <h2 id="desktop">Desktop (Windows, Linux, macOS)</h2>
+    <ul>
+      <li><b>Sidebar:</b> toggle it with the tree icon in the bottom-left status bar, and drag its right edge to resize it. Profile chip at the top, then notes/folders tree, search box, <b>+ Note</b>, <b>+ Folder</b>, <b>Select</b> (multi-select + bulk delete). Drag a note or folder onto another folder row (or the root) to move it.</li>
+      <li><b>Tabs + editor:</b> autosave, tags field, <b>Task</b> status dropdown, Markdown preview (eye icon in the tab bar or <code>Ctrl+Shift+V</code>), outline and backlinks panel. With many tabs open, scroll the tab bar horizontally with the mouse wheel (or trackpad).</li>
+      <li><b>Tasks:</b> the board icon in the status bar swaps the editor for the four-column board; drag cards between columns to change status. Click it again to return to notes.</li>
+      <li><b>Settings menu:</b> sliders icon in the status bar: Theme, Local mirror, Import folder, Google Cloud OAuth setup / Connect Google Drive and Help &amp; shortcuts (keyboard shortcuts, license and links). Local mirror and Import folder are described in <a href="#docs-folder">Local mirror &amp; Import folder</a>.</li>
+      <li><b>Logs:</b> log icon in the status bar shows the app log and its file path (<code>%APPDATA%\Pageport\pageport.log</code> on Windows, <code>~/.config/Pageport/pageport.log</code> on Linux, <code>~/Library/Application Support/Pageport/pageport.log</code> on macOS).</li>
+      <li><b>Status bar (bottom):</b> sidebar toggle at the far left, current version (click it to check for updates), sync status, <b>Sync now</b>, <b>Undo</b> after deletions, word count, current folder, local-mirror status, and on the right: task board, settings, logs and outline toggle (the outline icon appears when a note is open).</li>
+      <li><b>Shortcuts:</b> <code>Ctrl+N</code> new note, <code>Ctrl+Shift+N</code> new folder, <code>Ctrl+P</code> search, <code>Ctrl+B</code> toggle sidebar, <code>Ctrl+W</code> close tab, <code>Ctrl+S</code> sync now, <code>Ctrl+Shift+V</code> preview.</li>
+      <li><b>Data location:</b> <code>%APPDATA%\Pageport</code> (Windows), <code>~/.config/Pageport</code> (Linux), <code>~/Library/Application Support/Pageport</code> (macOS). Updates keep everything.</li>
+      <li><b>Title bar:</b> on Windows the native title bar follows the active theme (dark/light mode, plus caption, text and border colours on Windows 11). On Linux Pageport draws a themed client-side title bar with minimize, maximize and close controls (window edges stay resizable); macOS keeps the system title bar.</li>
+    </ul>
+
+    <h2 id="tasks">Task board</h2>
+    <p>Any note becomes a task when it has a <code>status</code> in its front matter. Regular notes have no status and stay off the board.</p>
+    <div class="code-block"><code>---
+id: 550e8400-e29b-41d4-a716-446655440000
+title: "Review nodo3"
+created: 2026-12-28T10:00:00Z
+updated: 2026-12-28T10:05:00Z
+tags: ["ops"]
+status: todo
+---
+
+Details of the task...</code></div>
+    <ul>
+      <li>Allowed statuses: <code>todo</code>, <code>in-progress</code>, <code>on-hold</code>, <code>done</code>. Aliases like <code>in progress</code>, <code>doing</code>, <code>blocked</code>, <code>completed</code> are normalized on read.</li>
+      <li>Change status from the editor's <b>Task</b> dropdown, from a card's ⋯ menu, or by dragging a card between columns.</li>
+      <li><b>Android:</b> long-press a card and drag it to another column. The lock button toggles a persisted <b>read-only</b> mode for the board (no drag, no card menus, no opening notes, no new-task button).</li>
+      <li><b>Desktop:</b> mouse-drag cards between columns (no long-press needed).</li>
+      <li><b>New task:</b> the + / <b>New task</b> button creates a task with a title and initial status.</li>
+      <li>Status changes sync as normal edits, including through the local mirror.</li>
+    </ul>
+    <p><b>Old phone as a desk board:</b> install Pageport on a spare Android phone, open <b>Tasks</b>, enable the lock (read-only) and leave it plugged in. The board refreshes on resume and every minute while visible, and read-only mode blocks dragging, card menus, note opening and new tasks so accidental taps do nothing.</p>
+
+    <h2 id="links">Links and backlinks</h2>
+    <p>Notes and tasks can link to each other from their Markdown body. Links are clickable in the desktop preview (eye icon in the tab bar or <code>Ctrl+Shift+V</code>); the backlinks panel is also on desktop.</p>
+    <div class="code-block"><code>[[Deploy Guide]]
+[[Deploy Guide|Open the deployment guide]]
+[Deploy Guide](../runbooks/deploy-guide.md)
+[Pageport](https://pageport.scszero.com)</code></div>
+    <ul>
+      <li><b>Wiki links:</b> <code>[[Title]]</code> or <code>[[Title|label]]</code> matches a note title case-insensitively across all folders. Clicking an existing link opens the note; if no note has that title, Pageport creates one in the same folder as the current note. It works in tasks too, since a task is just a note with a <code>status</code>.</li>
+      <li><b>Relative Markdown links:</b> <code>[label](../folder/note.md)</code> resolves from the current note's folder inside <code>Pageport/</code>. Use <code>..</code> to go up a folder and the title slug (lowercase, accents removed, spaces as hyphens) plus <code>.md</code>, or the real file name such as <code>deploy-guide-1a2b3c4d.md</code>.</li>
+      <li><b>External links:</b> <code>http://</code>, <code>https://</code> and <code>mailto:</code> links open in the system browser.</li>
+      <li><b>Backlinks:</b> the desktop right panel lists notes that link to the active note through a wiki link or a relative Markdown link.</li>
+    </ul>
+
+    <h2 id="profiles">Profiles</h2>
+    <p>Profiles keep separate Google accounts completely apart, typically <b>Personal</b> and <b>Work</b>, on the same phone and computer.</p>
+    <ul>
+      <li>Each profile has its own Google account + refresh token, OAuth client ID/secret, notes database, settings, periodic sync work (Android) and Local mirror (desktop). The theme and language are global.</li>
+      <li>The existing data is the default profile <b>Personal</b> (id <code>default</code>); new profiles live in <code>profiles/&lt;id&gt;/</code> on desktop and <code>pageport-&lt;id&gt;.db</code> on Android.</li>
+      <li><b>Creating a Work profile:</b> keep <b>Use the same OAuth client as …</b> checked to copy only the Client ID/secret (never the token), then sign in with the company account. The browser shows the account chooser (<code>prompt=consent select_account</code>).</li>
+      <li><b>Deleting a profile</b> removes only local data (database, settings, tokens, scheduled sync, desktop profile folder). Files in that Google Drive stay untouched. The default profile cannot be deleted.</li>
+      <li><b>Sync:</b> on Android every connected profile has its own 15-minute periodic sync; on desktop only the active profile syncs while the app is open.</li>
+      <li><b>Google Workspace caveat:</b> a company admin can block third-party OAuth apps. If sign-in is blocked, ask IT to allow the OAuth client or use a project inside the organization with an Internal consent screen.</li>
+    </ul>
+
+    <h2 id="docs-folder">Local mirror &amp; Import folder</h2>
+    <p>Desktop only. Both work with ordinary <code>.md</code> files on disk, but they do different things:</p>
+    <ul>
+      <li><b>Import folder (one-time):</b> click <b>Import folder</b>, choose a local folder and an optional <b>Folder in Pageport</b>. Every <code>.md</code> file is imported recursively as a note; source files are left untouched and the folder is not linked afterwards. Use it to bring existing Markdown docs into Pageport once. Files with Pageport front matter update their existing note when the id matches; unchanged plain Markdown duplicates are skipped.</li>
+      <li><b>Local mirror (two-way):</b> click <b>Local mirror</b>, paste a normal folder path and choose the <b>Folder in Pageport</b> it maps to. Pageport exports notes there and imports edits made outside (Zed, VS Code, scripts, AI agents); the mirror stays linked per profile and is checked every few seconds. Use it to edit notes in external tools, keep a local copy, or version them with git.</li>
+    </ul>
+    <p><b>Mapping:</b> with local folder <code>/home/me/project_docs</code> and target <code>project_docs</code>, <code>guide.md</code> and <code>scripts/setup.md</code> become notes in <code>project_docs</code> and <code>project_docs/scripts</code>; the parent folder and intermediate folders are created automatically, locally and in Drive. Leave the target empty to map to the Pageport root. New configurations pre-fill the target with the folder's base name (empty for a folder called <code>Pageport</code>); existing ones keep the root mapping until edited.</p>
+    <ul>
+      <li><b>Paths:</b> accept <code>~</code>, <code>$HOME</code>/<code>${HOME}</code>, <code>file://</code> URIs, wrapping quotes and relative paths (resolved from your home folder). Symlinked folders and subfolders are followed.</li>
+      <li><b>Mirror two-way:</b> notes created/edited in Pageport (or pulled from Drive) are exported as Markdown; new or edited <code>.md</code> files are imported, marked dirty and uploaded to Drive on the next sync. External edits win for changed files.</li>
+      <li><b>Mirror deletions (intentional):</b> to delete a note, delete it in Pageport; its mirrored file is removed too. Deleting a file from the local folder does not delete the note: Pageport writes the file back on the next check. This way local cleanup or scripts cannot wipe your Drive notes. Deleting a folder in Pageport removes the mirrored files; to bring them back from a git-backed folder run e.g. <code>git restore -- docs</code> and press <b>Local mirror → Sync now</b>. Notes outside the target folder are ignored by that mirror; a note moved out of it has its mirrored file removed.</li>
+      <li><b>Mirror Sync Now &amp; status:</b> polled every 2.5 s while the app is open; the status bar reports <code>N .md file(s)</code>, unreadable files, or that no files were found. Errors and details are written to the Logs dialog / <code>pageport.log</code>.</li>
+      <li><b>Undo:</b> after deleting notes/folders (single or multi-select) the status bar shows <b>Undo</b>. If sync already ran, folders are recreated and notes re-uploaded as new Drive files; the local mirror writes their files again.</li>
+    </ul>
+
+    <h2 id="mcp">MCP server (AI agents &amp; editors)</h2>
+    <p><code>pageport-mcp</code> is a standalone MCP server (stdio, JSON-RPC 2.0) that reads and writes Pageport notes directly in Google Drive. It needs Java 17+ and reuses the connected Pageport desktop profile (OAuth client + refresh token), so sign in once in the desktop app.</p>
+    <div class="table-wrap" style="margin: 16px 0;">
+      <table>
+        <thead><tr><th>Tool</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>list_notes</code></td><td>Metadata list; filters <code>folder</code>, <code>status</code>, <code>tag</code>.</td></tr>
+          <tr><td><code>search_notes</code></td><td>Search title/body/tags/status; filters + <code>limit</code>; returns snippets.</td></tr>
+          <tr><td><code>read_note</code></td><td>Full note by <code>id</code>.</td></tr>
+          <tr><td><code>create_note</code></td><td>Create with <code>title</code> (required), optional <code>body</code>, <code>folder</code>, <code>tags</code>, <code>status</code>.</td></tr>
+          <tr><td><code>update_note</code></td><td>Update only the given fields by <code>id</code>.</td></tr>
+          <tr><td><code>list_folders</code></td><td>Folder paths under <code>Pageport/</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Notes are written as normal Pageport Markdown (front matter + <code>appProperties.noteId</code>), so desktop and Android pick them up on their next sync. There is no delete tool on purpose.</p>
+    <h3>Client configuration</h3>
+    <div class="code-block"><code>{
+  "mcpServers": {
+    "pageport": {
+      "command": "java",
+      "args": ["-jar", "C:/Users/you/Downloads/pageport-mcp-1.0.0.jar"]
+    }
+  }
+}</code></div>
+    <p><b>Zed</b> uses <code>context_servers</code> in settings (Settings → AI → MCP Servers → Add Local Server): <code>command</code> = <code>java</code>, <code>args</code> = <code>["-jar", "…/pageport-mcp-1.0.0.jar"]</code>. <b>OpenCode</b> V2 uses <code>mcp.servers</code> with <code>"type": "local"</code>, <code>"command": ["java", "-jar", "…"]</code> and <code>"protocol": "legacy"</code>.</p>
+    <h3>Options</h3>
+    <ul>
+      <li><code>--profile &lt;id|name&gt;</code> or <code>PAGEPORT_PROFILE</code>: desktop profile to use (default: active).</li>
+      <li><code>--data-dir &lt;path&gt;</code> or <code>PAGEPORT_DATA_DIR</code>: override the Pageport data dir.</li>
+      <li><code>PAGEPORT_CLIENT_ID</code>, <code>PAGEPORT_CLIENT_SECRET</code>, <code>PAGEPORT_REFRESH_TOKEN</code>: override profile credentials.</li>
+      <li><code>--help</code> / <code>--version</code>; stderr logs the profile dir/account, stdout is protocol-only.</li>
+    </ul>
+
+    <h2 id="sync">Sync rules</h2>
+    <ul>
+      <li>Each local note keeps <code>dirty</code>, <code>deleted</code>, <code>driveFileId</code>, <code>remoteModifiedAt</code>, <code>syncedHash</code> (content title+folder+body+tags+status) and <code>remoteTextHash</code> (raw Markdown).</li>
+      <li><b>Push only after verifying the remote:</b> a local change is uploaded only if Drive's <code>modifiedTime</code> still equals the last synced one and the remote Markdown matches <code>remoteTextHash</code>; otherwise nothing is overwritten.</li>
+      <li><b>Conflicts keep both versions:</b> the note adopts the Drive version and the local text is saved as a new note <code>Title (conflict YYYY-MM-DD HH.mm)</code> and uploaded as its own file.</li>
+      <li><b>Deletes never destroy newer remote edits:</b> deleting a note edited remotely after the last sync restores the remote version instead; normal deletions go to the Drive trash.</li>
+      <li><b>Folders:</b> nested folders map to real Drive folders. Moving a folder locally is sent as a real Drive folder move (keeping its id and children); folders in Drive are discovered automatically.</li>
+      <li><b>Notes are identified by the <code>id</code> UUID</b> in front matter and <code>appProperties.noteId</code>, so renames and folder moves are tracked cleanly.</li>
+    </ul>
+
+    <h2 id="privacy">Privacy &amp; security</h2>
+    <ul>
+      <li>No Pageport server, no telemetry, no analytics, no Pageport account.</li>
+      <li>Only the <code>drive.file</code> scope is requested: Pageport only sees files and folders it created itself.</li>
+      <li>Client ID/secret and refresh tokens are stored locally on the device (Android private prefs / desktop data dir).</li>
+      <li>Task board read-only lock and Android in-app language are stored locally.</li>
+      <li>Update checks query the public GitHub releases API; Update now downloads and installs the update in-app (Android and desktop), and a release can be skipped.</li>
+    </ul>
+
+    <h2 id="macos-gatekeeper">macOS Gatekeeper</h2>
+    <p>The macOS builds are not signed or notarized with an Apple Developer ID (that requires a paid Apple Developer account). On first open macOS may say the app “cannot be opened because the developer cannot be verified”.</p>
+    <p>Open it with <b>right-click → Open</b> (or System Settings → Privacy &amp; Security → Open Anyway), or remove the quarantine flag:</p>
+    <div class="code-block"><code>xattr -dr com.apple.quarantine /Applications/Pageport.app</code></div>
+
+    <h2 id="build">Build from source</h2>
+    <p>Requirements: JDK 17+ (Android Studio ships one; desktop packaging needs a full JDK with <code>jpackage</code>, e.g. Temurin 21), Android SDK (platform 36, build-tools 37).</p>
+    <div class="code-block"><code># tests: shared core + desktop + MCP
+./gradlew :shared:test :desktopApp:test :mcp:test
+
+# Android APK
+./gradlew :app:assembleRelease
+
+# Desktop app image (current OS)
+./gradlew :desktopApp:createDistributable
+
+# MCP server jar
+./gradlew :mcp:fatJar</code></div>
+    <p>The repository layout: <code>shared/</code> (sync engine, Drive, OAuth, Markdown, task statuses), <code>app/</code> (Android), <code>desktopApp/</code> (Compose Multiplatform desktop), <code>mcp/</code> (MCP server), <code>site/</code> (this static landing/docs). Releases are built by GitHub Actions.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Does Pageport need hosting or a server?</summary>
+        <div class="faq-body">No. Notes live in your own Google Drive and each device keeps a local SQLite cache. The only remote service is Google's Drive API.</div>
+      </details>
+      <details>
+        <summary>Why does it ask for my own Google Cloud project?</summary>
+        <div class="faq-body">So Pageport does not need to ship or protect developer credentials, and your notes, quotas and consent belong to you. Creating a Cloud project and a Desktop-app OAuth client is free; remember to <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">enable the Google Drive API</a> in the project first.</div>
+      </details>
+      <details>
+        <summary>What happens if I lose my phone?</summary>
+        <div class="faq-body">Install Pageport on the new phone, sign in with the same Google account/OAuth client and it downloads every note from the <code>Pageport/</code> folder in your Drive.</div>
+      </details>
+      <details>
+        <summary>Can I stop using Pageport and keep my notes?</summary>
+        <div class="faq-body">Yes. Every note is a plain Markdown file in your Drive; the local SQLite cache is disposable.</div>
+      </details>
+      <details>
+        <summary>Is there an iOS app?</summary>
+        <div class="faq-body">Not right now. iOS does not allow installing arbitrary packages from a GitHub release, and the app is Android + desktop for now.</div>
+      </details>
+      <details>
+        <summary>What is the license?</summary>
+        <div class="faq-body">Apache License 2.0. See the <code>LICENSE</code> file in the repository and in every release archive.</div>
+      </details>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>Apache 2.0 <span class="sep">·</span> Built by <a href="https://github.com/SergioZ3R0" target="_blank" rel="noopener">SergioZ3R0</a> <span class="sep">·</span> <a href="index.html">Overview</a> <span class="sep">·</span> <a href="https://github.com/SergioZ3R0/pageport/releases" target="_blank" rel="noopener">Releases</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script data-goatcounter="https://pageport.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

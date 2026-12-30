@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pageport - Plain-text notes in your own Google Drive</title>
+  <meta name="description" content="Pageport keeps every note as a real Markdown file inside a Pageport/ folder of your own Google Drive. Android, Windows, Linux, macOS, profiles, task board, local mirror and import folder, and an MCP server for AI agents.">
+  <meta name="keywords" content="Pageport, Markdown notes, Google Drive notes, plain-text notes, task board, kanban notes, MCP server, self-hosted notes, Kotlin, Compose Multiplatform">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pageport - Plain-text notes in your own Google Drive">
+  <meta property="og:description" content="Markdown notes in your own Google Drive. Android, Windows, Linux, macOS, task board, profiles, local mirror and import folder, and an MCP server for AI agents.">
+  <meta property="og:url" content="https://pageport.scszero.com/">
+  <meta property="og:image" content="https://pageport.scszero.com/pageport_banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pageport">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pageport - Plain-text notes in your own Google Drive">
+  <meta name="twitter:description" content="Markdown notes in your own Google Drive, with task board, profiles, local mirror and import folder, and an MCP server for AI agents.">
+  <meta name="twitter:image" content="https://pageport.scszero.com/pageport_banner.png">
+
+  <link rel="canonical" href="https://pageport.scszero.com/">
+  <link rel="icon" type="image/svg+xml" href="pageport.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pageport",
+    "operatingSystem": "Android, Windows, Linux, macOS",
+    "applicationCategory": "ProductivityApplication",
+    "description": "Plain-text notes as real Markdown files inside a Pageport/ folder of your own Google Drive, with Android and desktop apps, task board, profiles, local mirror and import folder, and an MCP server for AI agents.",
+    "url": "https://pageport.scszero.com/",
+    "sameAs": "https://github.com/SergioZ3R0/pageport",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "softwareHelp": {
+      "@type": "WebPage",
+      "url": "https://pageport.scszero.com/docs.html"
+    },
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "programmingLanguage": "Kotlin",
+    "author": {
+      "@type": "Person",
+      "name": "SergioZ3R0",
+      "url": "https://github.com/SergioZ3R0"
+    },
+    "featureList": [
+      "Plain Markdown notes in your own Google Drive",
+      "Android, Windows, Linux and macOS apps",
+      "Folders, tags, wiki links, backlinks and Markdown preview",
+      "Task board (todo, in-progress, on-hold, done) with drag and drop",
+      "Profiles for separate Google accounts and Drives",
+      "Local folder mirror and one-time Markdown import for external editors and AI agents",
+      "MCP server for AI agents and editors",
+      "Offline-first sync with conflict copies and Drive trash deletes",
+      "Open source under Apache-2.0"
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Pageport home">
+      <svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="11" fill="#0B4F6C"/>
+        <rect x="13" y="8" width="22" height="32" rx="4" fill="#FFF8EC"/>
+        <path d="M18 18h12M18 25h13M18 32h8" stroke="#0B4F6C" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="7" fill="#F28C28"/>
+        <path d="M37 29l-8 3 3 2 1 3z" fill="#fff"/>
+      </svg>
+      <span>pageport</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="index.html" class="active">Overview</a>
+      <a href="docs.html">Docs</a>
+      <a href="#downloads">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://www.scszero.com" target="_blank" rel="noopener">Portfolio</a>
+      <a class="gh" href="https://github.com/SergioZ3R0/pageport" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-logo" aria-hidden="true">
+        <svg width="58" height="58" viewBox="0 0 48 48" fill="none">
+          <rect x="13" y="8" width="22" height="32" rx="4" fill="#FFF8EC"/>
+          <path d="M18 18h12M18 25h13M18 32h8" stroke="#0B4F6C" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="7" fill="#F28C28"/>
+          <path d="M37 29l-8 3 3 2 1 3z" fill="#fff"/>
+        </svg>
+      </div>
+      <h1>Your notes, <span>your Drive.</span><br>Markdown all the way down.</h1>
+      <p class="tagline">
+        Pageport keeps every note as a real Markdown file inside a <code>Pageport/</code> folder
+        of your own Google Drive. Switch phones, format your PC or stop using the app tomorrow,
+        your notes are still there, readable with anything.
+      </p>
+      <div class="badges">
+        <span class="badge"><b>Kotlin</b> 2.x</span>
+        <span class="badge"><b>Compose</b> Multiplatform</span>
+        <span class="badge"><b>Google Drive</b> API v3</span>
+        <span class="badge"><b>SQLite</b> offline-first</span>
+        <span class="badge"><b>Markdown</b> + front matter</span>
+        <span class="badge"><b>MCP</b> server</span>
+        <span class="badge"><b>Apache-2.0</b></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#downloads">Download</a>
+        <a class="btn" href="docs.html">Read the docs</a>
+        <a class="btn ghost" href="https://github.com/SergioZ3R0/pageport" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="boards">
+    <div class="container">
+      <h2 class="section-title">Two profiles, two boards</h2>
+      <p class="section-sub">Work and Personal stay completely apart: separate Google accounts, Drive folders, databases and task boards. Switch between them in one tap.</p>
+      <div class="profile-boards">
+        <div class="profile-board">
+          <div class="profile-board-head">
+            <span class="profile-avatar">W</span>
+            <h3>Work</h3>
+            <span class="tag">work account · own Drive · own board</span>
+          </div>
+          <div class="board-mock" aria-hidden="true">
+            <div class="board-col">
+              <h4><span class="status-dot todo"></span>Todo <span class="count">2</span></h4>
+              <div class="board-card"><b>Review cluster notes</b><small>Check the new server notes</small><div class="meta"><span class="status-dot todo"></span>infra</div></div>
+              <div class="board-card"><b>Update onboarding guide</b><small>Refresh setup and access steps</small><div class="meta"><span class="status-dot todo"></span>docs</div></div>
+            </div>
+            <div class="board-col">
+              <h4><span class="status-dot progress"></span>In progress <span class="count">1</span></h4>
+              <div class="board-card"><b>Organize project docs</b><small>Group guides into folders</small><div class="meta"><span class="status-dot progress"></span>docs/guides</div></div>
+            </div>
+            <div class="board-col">
+              <h4><span class="status-dot hold"></span>On hold <span class="count">1</span></h4>
+              <div class="board-card"><b>MCP server</b><small>Test with the AI agent panel</small><div class="meta"><span class="status-dot hold"></span>tools</div></div>
+            </div>
+            <div class="board-col">
+              <h4><span class="status-dot done"></span>Done <span class="count">1</span></h4>
+              <div class="board-card"><b>Publish website</b><small>Launch Pageport 1.0.0</small><div class="meta"><span class="status-dot done"></span>1.0.0</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-board">
+          <div class="profile-board-head">
+            <span class="profile-avatar personal">P</span>
+            <h3>Personal</h3>
+            <span class="tag">personal Gmail · own Drive · own board</span>
+          </div>
+          <div class="board-mock" aria-hidden="true">
+            <div class="board-col">
+              <h4><span class="status-dot todo"></span>Todo <span class="count">2</span></h4>
+              <div class="board-card"><b>Buy milk</b><small>Go buy milk before tuesday</small><div class="meta"><span class="status-dot todo"></span>home</div></div>
+              <div class="board-card"><b>Call the plumber</b><small>Kitchen tap is dripping</small><div class="meta"><span class="status-dot todo"></span>home</div></div>
+            </div>
+            <div class="board-col">
+              <h4><span class="status-dot progress"></span>In progress <span class="count">1</span></h4>
+              <div class="board-card"><b>Plan weekend trip</b><small>Find a cabin near the coast</small><div class="meta"><span class="status-dot progress"></span>trips</div></div>
+            </div>
+            <div class="board-col">
+              <h4><span class="status-dot hold"></span>On hold <span class="count">1</span></h4>
+              <div class="board-card"><b>Renew passport</b><small>Book an appointment</small><div class="meta"><span class="status-dot hold"></span>paperwork</div></div>
+            </div>
+            <div class="board-col">
+              <h4><span class="status-dot done"></span>Done <span class="count">1</span></h4>
+              <div class="board-card"><b>Book dentist</b><small>Done last week</small><div class="meta"><span class="status-dot done"></span>health</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Why Pageport</h2>
+      <p class="section-sub">A small notes app that gets out of the way. No proprietary database, no account on someone else's server, no lock-in.</p>
+      <div class="feature-grid">
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>Plain Markdown notes</h3>
+          <p>Each note is a <code>.md</code> file with YAML front matter (<code>id</code>, <code>title</code>, <code>created</code>, <code>updated</code>, <code>tags</code>, optional <code>status</code>). Open it anywhere.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📁</div>
+          <h3>Folders that are real folders</h3>
+          <p>Nested folders map one-to-one to folders inside <code>Pageport/</code> in Drive. Drag notes and folders around in the desktop tree; moving in Drive is pulled back too.</p>
+        </div>
+        <div class="card">
+          <div class="icon">✅</div>
+          <h3>Task board</h3>
+          <p>Give any note a status (<code>todo</code>, <code>in-progress</code>, <code>on-hold</code>, <code>done</code>) and see it in four columns on Android and desktop. Drag cards to change status. Leave an old Android phone on your desk as an always-on board: enable the read-only lock so accidental taps can't change anything, and it refreshes every minute.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>MCP server for AI agents</h3>
+          <p>A standalone <code>pageport-mcp</code> jar lets Zed, Claude, VS Code or any agent list, search, read, create and update notes straight in your Drive over MCP (stdio).</p>
+        </div>
+        <div class="card">
+          <div class="icon">🗂️</div>
+          <h3>Local mirror &amp; import</h3>
+          <p>Link a folder on disk as a two-way mirror (export notes, import external edits) for Zed, VS Code, scripts, git or AI agents. Or use Import folder to bring existing Markdown files in once without touching the source files.</p>
+        </div>
+        <div class="card">
+          <div class="icon">👤</div>
+          <h3>Profiles</h3>
+          <p>Keep Personal and Work completely apart: separate Google accounts, Drive folders, databases, tokens, local mirrors and background sync. The theme is shared.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>Sync with common sense</h3>
+          <p>Offline-first SQLite on every device. Uploads are verified against the remote file before pushing; real conflicts keep both versions. Deletes go to the Drive trash.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔎</div>
+          <h3>Search, links &amp; preview</h3>
+          <p>Instant search with snippets and <code>tag:</code> filters, <code>[[wiki links]]</code>, relative Markdown links, backlinks and an outline panel. Preview renders Markdown natively on Android and desktop.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎨</div>
+          <h3>Themes &amp; languages</h3>
+          <p>GitHub Light High Contrast, Paper Light, Pageport Dark, GitHub Dark High Contrast or System. Android UI in English / Español (picker in the menu), desktop in English.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="philosophy">
+    <div class="container">
+      <h2 class="section-title">Philosophy</h2>
+      <div class="feature-grid">
+        <div class="card">
+          <div class="icon">🔗</div>
+          <h3>Your Drive is the database</h3>
+          <p>There is no Pageport server and no Pageport account. Notes live in a folder of your own Google Drive; local SQLite is just an offline cache that can always be rebuilt from Drive.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📦</div>
+          <h3>Portable by design</h3>
+          <p>Notes are Markdown. If you stop using Pageport you keep every file, and if you lose a phone you sign in on the new one and everything comes back.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛡️</div>
+          <h3>Bring your own OAuth</h3>
+          <p>Pageport ships no credentials: create a Google Cloud project, a Desktop-app OAuth client and sign in. Only the <code>drive.file</code> scope is used, so the app only sees what it created.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🖥️</div>
+          <h3>Native, not a browser</h3>
+          <p>Android is Kotlin + Jetpack Compose; desktop is Kotlin + Compose Multiplatform drawing with Skia on the JVM. No Chromium, no Node, no Electron eating your RAM.</p>
+        </div>
+      </div>
+      <p class="quote">Everything is open source under the Apache 2.0 license. Contributions, issues and feature requests are welcome.</p>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <div class="container">
+      <h2 class="section-title">Download</h2>
+      <p class="section-sub">Grab the archive for your platform from the GitHub release. Every desktop zip includes the bundled runtime and the Apache 2.0 LICENSE; no Java installation needed.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Asset</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Android</b> 8.0+</td><td><code>pageport-1.0.0.apk</code></td><td>Universal APK (ARM + x86)</td></tr>
+            <tr><td><b>Windows</b> x64</td><td><code>pageport-1.0.0-windows-amd64.zip</code></td><td>Portable zip; <code>.msi</code> installer</td></tr>
+            <tr><td><b>Linux</b> x64</td><td><code>pageport-1.0.0-linux-amd64.zip</code></td><td>Portable zip; <code>.deb</code> / <code>.rpm</code> installers</td></tr>
+            <tr><td><b>Linux</b> ARM64</td><td><code>pageport-1.0.0-linux-arm64.zip</code></td><td>Portable zip for Raspberry Pi 4/5 and other aarch64 Linux</td></tr>
+            <tr><td><b>macOS</b> Intel</td><td><code>pageport-1.0.0-darwin-amd64.zip</code></td><td>Unsigned <code>.app</code> (see docs for Gatekeeper)</td></tr>
+            <tr><td><b>macOS</b> Apple Silicon</td><td><code>pageport-1.0.0-darwin-arm64.zip</code></td><td>Unsigned <code>.app</code> (see docs for Gatekeeper)</td></tr>
+            <tr><td><b>MCP server</b></td><td><code>pageport-mcp-1.0.0.jar</code></td><td>Any OS with Java 17+; for AI agents/editors</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="quick-start">
+    <div class="narrow">
+      <h2 class="section-title">Quick Start</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-head"><span class="step-num">1</span><h3>Download</h3></div>
+          <p>Pick your platform from the release assets and unzip it (or install the APK on Android).</p>
+          <div class="code-block"><code>unzip pageport-1.0.0-windows-amd64.zip &amp;&amp; cd Pageport
+./Pageport.exe</code></div>
+        </div>
+        <div class="step">
+          <div class="step-head"><span class="step-num">2</span><h3>Connect your own Google Cloud project</h3></div>
+          <p><b>Enable the Google Drive API</b> in your project (<a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">console.cloud.google.com/apis/library/drive.googleapis.com</a>, select the project and click Enable), create a <b>Desktop app</b> OAuth client, and paste its Client ID and secret into Pageport. The same client works on Android and desktop.</p>
+          <div class="code-block"><code># In Pageport: Google Cloud OAuth setup → paste Client ID + Client secret
+# → Sign in with Google (drive.file scope)</code></div>
+        </div>
+        <div class="step">
+          <div class="step-head"><span class="step-num">3</span><h3>Optional: let AI agents edit your notes (MCP)</h3></div>
+          <p>Download the MCP jar and add it to Zed, Claude, VS Code or any MCP client. It reuses the connected desktop profile, so there is nothing else to sign in.</p>
+          <div class="code-block"><code>{
+  "mcpServers": {
+    "pageport": {
+      "command": "java",
+      "args": ["-jar", "pageport-mcp-1.0.0.jar"]
+    }
+  }
+}</code></div>
+        </div>
+        <div class="step">
+          <div class="step-head"><span class="step-num">4</span><h3>Optional: mirror or import a local Markdown folder</h3></div>
+          <p>Use <b>Local mirror</b> to keep a folder in sync both ways with external editors, scripts or git. Use <b>Import folder</b> to bring existing <code>.md</code> files in once: source files stay untouched and nothing remains linked. Both let you choose a <b>Folder in Pageport</b>.</p>
+          <div class="code-block"><code>~/Documents/project_docs/guide.md              →  Pageport/project_docs/guide.md
+~/Documents/project_docs/scripts/setup.md      →  Pageport/project_docs/scripts/setup.md</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="narrow">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Where are my notes stored?</summary>
+          <div class="faq-body">As plain Markdown files in a folder called <code>Pageport/</code> inside your own Google Drive. Locally each device keeps an SQLite cache so you can read and edit offline; the next sync reconciles with Drive.</div>
+        </details>
+        <details>
+          <summary>Do I need my own Google Cloud project?</summary>
+          <div class="faq-body">Yes. Pageport ships no OAuth credentials: you create a free Google Cloud project, <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">enable the Google Drive API</a>, create a Desktop-app OAuth client and paste the Client ID/secret. Only the non-sensitive <code>drive.file</code> scope is used, so Pageport only sees files it created.</div>
+        </details>
+        <details>
+          <summary>Is there a Pageport server or account?</summary>
+          <div class="faq-body">No. There is no Pageport backend, no hosting and no account to create. Your Google account is the only account; your Drive is the storage. The only network service is Google's Drive API.</div>
+        </details>
+        <details>
+          <summary>What happens if I edit the same note on two devices?</summary>
+          <div class="faq-body">Pageport never silently overwrites: before pushing it verifies the remote file, and a real conflict keeps both versions (the remote one in the note and your local edits as a new note titled <code>… (conflict YYYY-MM-DD HH.mm)</code>). Deletions go to the Drive trash and never destroy newer remote edits.</div>
+        </details>
+        <details>
+          <summary>Can AI agents edit my notes?</summary>
+          <div class="faq-body">Yes, two ways: the <b>MCP server</b> exposes tools (<code>list_notes</code>, <code>search_notes</code>, <code>read_note</code>, <code>create_note</code>, <code>update_note</code>, <code>list_folders</code>) or the desktop <b>Local mirror</b> / <b>Import folder</b> work with Markdown files written by any editor or agent on disk.</div>
+        </details>
+        <details>
+          <summary>Is there an iOS or web app?</summary>
+          <div class="faq-body">Not right now. Pageport has native Android, Windows, Linux and macOS apps. iOS does not allow installing arbitrary packages from a GitHub release, and a hosted web app is out of scope for now.</div>
+        </details>
+        <details>
+          <summary>Is it free? What is the license?</summary>
+          <div class="faq-body">Yes. Pageport is open source under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Contributions, issues and feature requests are welcome on GitHub.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>Apache 2.0 <span class="sep">·</span> Built by <a href="https://github.com/SergioZ3R0" target="_blank" rel="noopener">SergioZ3R0</a> <span class="sep">·</span> <a href="docs.html">Docs</a> <span class="sep">·</span> <a href="https://github.com/SergioZ3R0/pageport/releases" target="_blank" rel="noopener">Releases</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script data-goatcounter="https://pageport.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
