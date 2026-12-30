@@ -1,0 +1,273 @@
+name: Release builds
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Run unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :shared:test :desktopApp:test :mcp:test --console=plain
+
+  linux-amd64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y rpm fakeroot
+      - name: Read app version
+        id: version
+        run: echo "version=$(sed -n 's/^val appVersion = \"\(.*\)\"/\1/p' desktopApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - name: Build Linux amd64 app image and packages
+        run: |
+          chmod +x gradlew
+          ./gradlew :desktopApp:createDistributable :desktopApp:packageDeb :desktopApp:packageRpm --console=plain
+      - name: Package portable zip (with LICENSE)
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          APP=desktopApp/build/compose/binaries/main/app/pageport-devel
+          cp LICENSE "$APP/LICENSE"
+          (cd desktopApp/build/compose/binaries/main/app && zip -qr "$GITHUB_WORKSPACE/pageport-devel-${V}-linux-amd64.zip" pageport-devel)
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pageport-devel-linux-amd64
+          path: |
+            pageport-devel-*-linux-amd64.zip
+            desktopApp/build/compose/binaries/main/deb/*.deb
+            desktopApp/build/compose/binaries/main/rpm/*.rpm
+      - name: Attach Linux amd64 files to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "pageport-devel-${{ steps.version.outputs.version }}-linux-amd64.zip" \
+            desktopApp/build/compose/binaries/main/deb/*.deb \
+            desktopApp/build/compose/binaries/main/rpm/*.rpm --clobber
+
+  linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Read app version
+        id: version
+        run: echo "version=$(sed -n 's/^val appVersion = \"\(.*\)\"/\1/p' desktopApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - name: Build Linux arm64 app image
+        run: |
+          chmod +x gradlew
+          ./gradlew :desktopApp:createDistributable --console=plain
+          APP=desktopApp/build/compose/binaries/main/app/pageport-devel
+          cp LICENSE "$APP/LICENSE"
+          (cd desktopApp/build/compose/binaries/main/app && zip -qr "$GITHUB_WORKSPACE/pageport-devel-${{ steps.version.outputs.version }}-linux-arm64.zip" pageport-devel)
+      - name: Verify arm64 archive
+        run: |
+          unzip -l "pageport-devel-${{ steps.version.outputs.version }}-linux-arm64.zip" | head -20
+          test -f "pageport-devel-${{ steps.version.outputs.version }}-linux-arm64.zip"
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pageport-devel-linux-arm64
+          path: pageport-devel-*-linux-arm64.zip
+      - name: Attach Linux arm64 zip to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "pageport-devel-${{ steps.version.outputs.version }}-linux-arm64.zip" --clobber
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Read app version
+        id: version
+        run: echo "version=$(sed -n 's/^val appVersion = \"\(.*\)\"/\1/p' desktopApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - name: Build macOS app bundle
+        run: |
+          chmod +x gradlew tools/make-icns.sh
+          ./tools/make-icns.sh
+          ./gradlew :desktopApp:createDistributable --console=plain
+      - name: Show packaging logs on failure
+        if: failure()
+        run: |
+          find desktopApp/build/compose/logs -type f -maxdepth 4 -print -exec cat {} \; 2>/dev/null || true
+      - name: Package zip (with LICENSE)
+        run: |
+          APP=$(find desktopApp/build/compose/binaries/main/app -maxdepth 2 -name '*.app' -type d | head -n 1)
+          echo "App bundle: $APP"
+          test -n "$APP"
+          STAGE="$RUNNER_TEMP/stage/pageport-devel"
+          rm -rf "$RUNNER_TEMP/stage"
+          mkdir -p "$STAGE"
+          cp -R "$APP" "$STAGE/pageport-devel.app"
+          cp LICENSE "$STAGE/LICENSE"
+          ditto -c -k --sequesterRsrc --keepParent "$STAGE" "pageport-devel-${{ steps.version.outputs.version }}-darwin-${{ matrix.arch }}.zip"
+          unzip -l "pageport-devel-${{ steps.version.outputs.version }}-darwin-${{ matrix.arch }}.zip" | head -10
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pageport-devel-darwin-${{ matrix.arch }}
+          path: pageport-devel-${{ steps.version.outputs.version }}-darwin-${{ matrix.arch }}.zip
+      - name: Attach macOS zip to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "pageport-devel-${{ steps.version.outputs.version }}-darwin-${{ matrix.arch }}.zip" --clobber
+
+  windows-amd64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Read app version
+        id: version
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path desktopApp/build.gradle.kts -Pattern '^val appVersion = "(.+)"').Matches.Groups[1].Value
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Build Windows app image and MSI
+        shell: pwsh
+        run: ./gradlew.bat :desktopApp:createDistributable :desktopApp:packageMsi --console=plain
+      - name: Package portable zip and MSI (with LICENSE)
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $app = "desktopApp\build\compose\binaries\main\app\pageport-devel"
+          Copy-Item LICENSE "$app\LICENSE" -Force
+          $zip = "pageport-devel-$version-windows-amd64.zip"
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Compress-Archive -Path $app -DestinationPath $zip -CompressionLevel Optimal
+          $msi = Get-ChildItem "desktopApp\build\compose\binaries\main\msi\*.msi" | Select-Object -First 1
+          Copy-Item $msi.FullName "pageport-devel-$version-windows-amd64.msi" -Force
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pageport-devel-windows-amd64
+          path: |
+            pageport-devel-*-windows-amd64.zip
+            pageport-devel-*-windows-amd64.msi
+      - name: Attach Windows files to the release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" `
+            "pageport-devel-${{ steps.version.outputs.version }}-windows-amd64.zip" `
+            "pageport-devel-${{ steps.version.outputs.version }}-windows-amd64.msi" --clobber
+
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android SDK packages
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER=$(command -v sdkmanager || true)
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$SDK/cmdline-tools" -path '*/bin/sdkmanager' -type f -print -quit)
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;37.0.0" > /dev/null
+          test -x "$SDK/build-tools/37.0.0/apksigner"
+      - name: Read app version
+        id: version
+        run: echo "version=$(sed -n 's/^    versionName = \"\(.*\)\"/\1/p' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - name: Build release APK (signed with the Pageport release keystore)
+        env:
+          PAGEPORT_KEYSTORE: ${{ runner.temp }}/pageport-release.jks
+          PAGEPORT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          PAGEPORT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          PAGEPORT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -e
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$PAGEPORT_KEYSTORE"
+          chmod 600 "$PAGEPORT_KEYSTORE"
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --console=plain
+          cp app/build/outputs/apk/release/app-release.apk "pageport-devel-${{ steps.version.outputs.version }}.apk"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "pageport-devel-${{ steps.version.outputs.version }}.apk"
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pageport-devel-android-apk
+          path: pageport-devel-*.apk
+      - name: Attach APK to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "pageport-devel-${{ steps.version.outputs.version }}.apk" --clobber
+
+  mcp-jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build MCP server jar
+        run: |
+          chmod +x gradlew
+          ./gradlew :mcp:test :mcp:fatJar --console=plain
+          JAR=$(ls mcp/build/dist/pageport-mcp-*.jar | head -n 1)
+          cp "$JAR" "pageport-devel-mcp-${JAR#mcp/build/dist/pageport-mcp-}"
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pageport-devel-mcp
+          path: pageport-devel-mcp-*.jar
+      - name: Attach MCP jar to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            pageport-devel-mcp-*.jar --clobber
