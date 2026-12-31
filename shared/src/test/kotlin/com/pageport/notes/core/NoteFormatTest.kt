@@ -105,6 +105,17 @@ class NoteFormatTest {
   }
 
   @Test
+  fun `bom and crlf do not change content hash`() {
+    val text = NoteFormat.encode(NoteDocument("id-4", "Nota", "Cuerpo\nlinea 2", 1_700_000_000_000L, 1_700_000_000_000L))
+    val windows = "\uFEFF" + text.replace("\n", "\r\n")
+    assertEquals(textHash(text), textHash(windows))
+    val decoded = NoteFormat.decode(windows)!!
+    assertEquals("id-4", decoded.id)
+    assertEquals("Nota", decoded.title)
+    assertEquals("Cuerpo\nlinea 2", decoded.body)
+  }
+
+  @Test
   fun `front matter collapsed into one line by Drive editor is recovered`() {
     val text =
       "id: b1348559-7ab0-423f-8b36-f11dd7482458 title: \"Nota de prueba\" " +

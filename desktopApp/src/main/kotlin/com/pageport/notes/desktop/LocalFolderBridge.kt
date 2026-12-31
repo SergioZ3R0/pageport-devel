@@ -470,9 +470,10 @@ class LocalFolderBridge(private val store: DesktopStore, private val stateFile: 
         updatedAt = maxOf(now, decoded.updatedAt + 1),
       )
     }
-    val lines = text.replace("\r\n", "\n").replace('\r', '\n').split('\n')
+    val normalized = text.removePrefix("\uFEFF").replace("\r\n", "\n").replace('\r', '\n')
+    val lines = normalized.split('\n')
     var title: String? = null
-    var body = text
+    var body = normalized
     val firstNonEmpty = lines.indexOfFirst { it.isNotBlank() }
     if (firstNonEmpty >= 0) {
       val first = lines[firstNonEmpty].trim()

@@ -57,7 +57,7 @@ object NoteFormat {
 
   /** Returns null when the text has no front matter with an id. */
   fun decode(text: String): NoteDocument? {
-    val normalized = text.replace("\r\n", "\n").replace('\r', '\n')
+    val normalized = text.removePrefix("\uFEFF").replace("\r\n", "\n").replace('\r', '\n')
     return strictDecode(normalized) ?: lenientDecode(normalized)
   }
 

@@ -56,8 +56,15 @@ fun contentHash(
       if (status.isEmpty()) "" else "\u0000" + status
   )
 
-/** Fingerprint of the raw Markdown text of a Drive file. */
-fun textHash(markdown: String): String = sha256Hex(markdown)
+/**
+ * Normalizes Markdown before hashing: strips a UTF-8 BOM and converts CRLF/CR to LF, so editors
+ * that save Windows line endings or add a BOM do not look like real content changes.
+ */
+fun normalizeMarkdown(markdown: String): String =
+  markdown.removePrefix("\uFEFF").replace("\r\n", "\n").replace('\r', '\n')
+
+/** Fingerprint of the raw Markdown text of a Drive file, ignoring BOM and line ending style. */
+fun textHash(markdown: String): String = sha256Hex(normalizeMarkdown(markdown))
 
 /** Metadata of a note file living in the Drive `Pageport` folder. */
 data class RemoteNote(

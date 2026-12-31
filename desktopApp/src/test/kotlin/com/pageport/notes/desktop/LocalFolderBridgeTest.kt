@@ -48,6 +48,62 @@ class LocalFolderBridgeTest {
   }
 
   @Test
+  fun `crlf and bom saved by an external editor do not trigger a spurious sync`() = runTest {
+    val f = Fixture()
+    Files.createDirectories(f.folder)
+    f.store.saveDraft("n1", "Note", "Line one\nLine two", folder = "")
+    f.bridge.sync(f.folder, now = 1_800_000_000_000L)
+    val file = f.folder.resolve("note-n1.md")
+    val before = f.store.find("n1")!!
+
+    val windows = "\uFEFF" + Files.readString(file).replace("\n", "\r\n")
+    Files.writeString(file, windows)
+    val report = f.bridge.sync(f.folder, now = 1_800_000_010_000L)
+
+    assertFalse(report.hasChanges)
+    val after = f.store.find("n1")!!
+    assertEquals(before.updatedAt, after.updatedAt)
+    assertEquals(before.dirty, after.dirty)
+    assertEquals("Line one\nLine two", after.body)
+  }
+
+  @Test
+  fun `real edit saved with crlf and bom is imported and normalized`() = runTest {
+    val f = Fixture()
+    Files.createDirectories(f.folder)
+    f.store.saveDraft("n1", "Note", "Old body", folder = "")
+    f.bridge.sync(f.folder, now = 1_800_000_000_000L)
+    val file = f.folder.resolve("note-n1.md")
+    val doc = NoteFormat.decode(Files.readString(file))!!
+    val edited = "\uFEFF" + NoteFormat.encode(doc.copy(body = "New body\nline 2")).replace("\n", "\r\n")
+    Files.writeString(file, edited)
+
+    val report = f.bridge.sync(f.folder, now = 1_800_000_010_000L)
+
+    assertEquals(1, report.imported)
+    assertEquals(1, report.normalized)
+    val after = f.store.find("n1")!!
+    assertEquals("New body\nline 2", after.body)
+    assertEquals("Note", after.title)
+    assertTrue(after.dirty)
+    assertFalse(Files.readString(file).startsWith("\uFEFF"))
+    assertFalse(Files.readString(file).contains("\r"))
+  }
+
+  @Test
+  fun `new plain markdown with bom and crlf gets a clean title and body`() = runTest {
+    val f = Fixture()
+    Files.createDirectories(f.folder)
+    Files.writeString(f.folder.resolve("bom.md"), "\uFEFF# With BOM\r\n\r\nBody line\r\n")
+
+    f.bridge.sync(f.folder, now = 1_800_000_000_000L)
+
+    val note = f.store.getAll().single()
+    assertEquals("With BOM", note.title)
+    assertEquals("Body line", note.body)
+  }
+
+  @Test
   fun `plain markdown without heading uses the file name as title`() = runTest {
     val f = Fixture()
     Files.createDirectories(f.folder)
