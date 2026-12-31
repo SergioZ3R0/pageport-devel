@@ -209,6 +209,10 @@ patch_rpm() {
   topdir="$tmp/rpmbuild"
   mkdir -p "$topdir"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
   spec="$tmp/${PACKAGE_NAME}.spec"
+  local licenses_entry=""
+  if [ -d "$root/usr/share/licenses" ]; then
+    licenses_entry="/usr/share/licenses"
+  fi
   cat > "$spec" <<EOF
 Name: ${PACKAGE_NAME}
 Version: ${APP_VERSION}
@@ -236,6 +240,7 @@ cp -a "${root}/." %{buildroot}/
 /usr/share/icons/hicolor/256x256/apps/${APP_ID}.png
 /usr/share/icons/hicolor/512x512/apps/${APP_ID}.png
 /usr/share/doc/${PACKAGE_NAME}
+${licenses_entry}
 
 %post
 xdg-desktop-menu install ${new_desktop} || true
