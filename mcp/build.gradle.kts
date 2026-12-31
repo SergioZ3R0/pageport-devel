@@ -1,4 +1,4 @@
-val mcpVersion = "1.1.3"
+val mcpVersion = "1.1.4"
 
 plugins {
   alias(libs.plugins.kotlin.jvm)

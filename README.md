@@ -38,6 +38,7 @@ Development builds are published on the [pageport-devel Releases page](https://g
 | MCP server | `pageport-devel-mcp-<ver>.jar` |
 
 - **Checksums**: every release attaches `SHA256SUMS` with SHA-256 hashes for all assets. On Linux, download it next to the files you want to verify and run `sha256sum -c SHA256SUMS --ignore-missing`.
+- **Linux packages**: `.deb` and `.rpm` include AppStream metadata, themed icons, Apache 2.0 license/copyright and a desktop entry, so software centers such as GNOME Software, Ubuntu App Center, KDE Discover and Linux Mint Software Manager show the app icon, license, website link and release notes.
 - **Portable vs installer**: desktop `.zip` files are portable app images (unzip and run; Linux: `pageport-devel/bin/pageport-devel`, Windows: `pageport-devel\pageport-devel.exe`). `.msi`, `.deb` and `.rpm` are native installers that register the app with the OS and can be updated or removed with the package manager.
 - **Side by side with stable**: development builds use the `pageport-devel` app/package/binary name, their own data directory (`%APPDATA%\pageport-devel`, `~/.config/pageport-devel` or `~/Library/Application Support/pageport-devel`) and Android application id `com.pageport.notes.devel`, so they can be installed alongside stable Pageport.
 - **macOS**: builds are unsigned. On first open use right-click > Open, or run `xattr -dr com.apple.quarantine /Applications/pageport-devel.app`.
