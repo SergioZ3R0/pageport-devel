@@ -24,6 +24,7 @@ class DesktopUpdaterTest {
           UpdateAsset("pageport-devel-1.2.0-darwin-amd64.zip", "https://example.com/mac.zip"),
           UpdateAsset("pageport-devel-1.2.0-darwin-arm64.zip", "https://example.com/mac-arm.zip"),
           UpdateAsset("pageport-devel-1.2.0.apk", "https://example.com/app.apk"),
+          UpdateAsset("SHA256SUMS", "https://example.com/SHA256SUMS"),
         ),
     )
 

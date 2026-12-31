@@ -77,6 +77,7 @@ class UpdateCheckerTest {
           UpdateAsset("pageport-1.2.0-windows-amd64.zip", "https://example.com/win.zip"),
           UpdateAsset("pageport-devel-1.2.0.apk", "https://example.com/devel.apk"),
           UpdateAsset("pageport-1.2.0.apk", "https://example.com/stable.apk"),
+          UpdateAsset("SHA256SUMS", "https://example.com/SHA256SUMS"),
         ),
       )
     assertEquals("https://example.com/devel.apk", UpdateChecker.apkAsset(update, devel = true)?.downloadUrl)
