@@ -19,6 +19,7 @@ https://github.com/user-attachments/assets/74babb30-3725-479c-9231-c108d94ae8e8
 - **Offline-first sync**: SQLite cache, verified uploads, conflict copies, Drive trash deletes and undo.
 - **Local mirror & Import folder** (desktop): link a local Markdown folder as a two-way mirror for Zed, VS Code, scripts or AI agents, or import an existing folder once without modifying the source files.
 - **Search, links and preview**: folders, tags, `[[wiki links]]` (e.g. `[[Deploy Guide]]`), relative Markdown links, backlinks, outline and native Markdown preview.
+- **Docs, wiki and runbooks**: use Pageport as your own documentation hub instead of hosting a separate wiki. Read and edit project docs from Android or desktop, link pages with `[[wiki links]]` and backlinks, and let AI agents read, rewrite or create new documentation through the MCP server or local mirror.
 - **Bring your own OAuth**: Pageport ships no credentials; use your own Google Cloud project with the `drive.file` scope.
 - **Themes and languages**: four themes plus System; Android UI in English and Spanish.
 - **Apache License 2.0**.
