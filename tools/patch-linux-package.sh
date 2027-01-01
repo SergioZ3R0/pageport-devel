@@ -171,6 +171,9 @@ patch_deb() {
     if [ "$old_desktop" != "$new_desktop" ] && grep -qF "$old_desktop" "$script"; then
       sed -i "s|${old_desktop}|${new_desktop}|g" "$script"
     fi
+    if grep -q '^xdg-desktop-menu install ' "$script"; then
+      sed -i 's|^xdg-desktop-menu install |xdg-desktop-menu install --novendor |' "$script"
+    fi
   done
 
   local control="$root/DEBIAN/control"
@@ -243,7 +246,7 @@ cp -a "${root}/." %{buildroot}/
 ${licenses_entry}
 
 %post
-xdg-desktop-menu install ${new_desktop} || true
+xdg-desktop-menu install --novendor ${new_desktop} || true
 
 %preun
 if [ "\$1" = 0 ]; then
