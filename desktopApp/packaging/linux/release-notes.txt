@@ -1,4 +1,0 @@
-Fixed local mirror hashing with Windows line endings and UTF-8 BOM.
-Added SHA256SUMS to releases.
-Improved Linux package metadata, icons and desktop integration.
-Fixed Linux package installation with reverse-DNS desktop entry.

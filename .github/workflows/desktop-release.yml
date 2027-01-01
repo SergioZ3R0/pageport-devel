@@ -31,7 +31,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Install packaging tools
-        run: sudo apt-get update && sudo apt-get install -y rpm cpio fakeroot
+        run: sudo apt-get update && sudo apt-get install -y rpm fakeroot
       - name: Read app version
         id: version
         run: echo "version=$(sed -n 's/^val appVersion = \"\(.*\)\"/\1/p' desktopApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
@@ -39,17 +39,6 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :desktopApp:createDistributable :desktopApp:packageDeb :desktopApp:packageRpm --console=plain
-      - name: Add AppStream metadata, icons and license to Linux packages
-        env:
-          APP_VERSION: ${{ steps.version.outputs.version }}
-          PACKAGE_NAME: pageport-devel
-          APP_ID: com.pageport.notes.devel
-          APP_NAME: Pageport Devel
-        run: |
-          chmod +x tools/patch-linux-package.sh
-          tools/patch-linux-package.sh \
-            desktopApp/build/compose/binaries/main/deb/*.deb \
-            desktopApp/build/compose/binaries/main/rpm/*.rpm
       - name: Package portable zip (with LICENSE)
         run: |
           V="${{ steps.version.outputs.version }}"

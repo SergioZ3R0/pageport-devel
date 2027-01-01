@@ -6,7 +6,7 @@ plugins {
   alias(libs.plugins.compose.compiler)
 }
 
-val appVersion = "1.1.5"
+val appVersion = "1.1.6"
 
 val generateAppVersion by tasks.registering {
   val outputDir = layout.buildDirectory.dir("generated/appVersion")
@@ -50,10 +50,8 @@ compose.desktop {
       packageName = "pageport-devel"
       packageVersion = appVersion
       // Development builds use the pageport-devel name so they can be installed next to stable Pageport.
-      description = "Plain-text Markdown notes in your own Google Drive"
+      description = "Pageport Devel"
       vendor = "SergioZ3R0"
-      copyright = "Copyright 2026 SergioZ3R0"
-      licenseFile.set(rootProject.file("LICENSE"))
       // sqlite-jdbc loads the JDBC driver dynamically, so jdeps does not detect java.sql.
       modules("java.sql")
       windows {
@@ -63,10 +61,6 @@ compose.desktop {
       }
       linux {
         iconFile.set(file("icons/pageport.png"))
-        appCategory = "Office"
-        debMaintainer = "SergioZ3R0 <104630377+SergioZ3R0@users.noreply.github.com>"
-        rpmLicenseType = "Apache-2.0"
-        menuGroup = "Utility"
       }
       macOS {
         iconFile.set(file("icons/pageport.icns"))
