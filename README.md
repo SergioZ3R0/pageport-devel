@@ -51,7 +51,7 @@ Pageport has no built-in OAuth client. Connect your own Google Cloud project (fr
 
 1. Create or pick a project at [console.cloud.google.com](https://console.cloud.google.com).
 2. Enable the [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com) (required).
-3. Configure the OAuth consent screen (External) and add the scope `https://www.googleapis.com/auth/drive.file`.
+3. Configure the OAuth consent screen (External) and add the scope `https://www.googleapis.com/auth/drive.file`. Publish the app to **In production** when ready: in Testing, Google refresh tokens expire after 7 days.
 4. Create a **Desktop app** OAuth client and copy its Client ID and secret.
 5. In Pageport open **Google Cloud OAuth setup**, paste both values and press **Sign in with Google**.
 
